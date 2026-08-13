@@ -1,12 +1,7 @@
 import { useAuth } from '../../auth/useAuth'
 import { useMockData } from '../../store/useMockData'
-import { MOCK_TODAY } from '../../mock/seed'
+import { daysUntil } from '../../utils/date'
 import './LeaverHomePage.css'
-
-function daysUntil(dateIso: string): number {
-  const ms = new Date(dateIso).getTime() - new Date(MOCK_TODAY).getTime()
-  return Math.max(0, Math.ceil(ms / (1000 * 60 * 60 * 24)))
-}
 
 /**
  * Leaver-side entry point. Deliberately minimal for this grain — the

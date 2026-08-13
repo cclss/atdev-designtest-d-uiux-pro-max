@@ -1,5 +1,7 @@
 import { Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
+import { useMockData } from '../../store/useMockData'
+import { daysUntil } from '../../utils/date'
 import './LeaverLayout.css'
 
 /**
@@ -9,7 +11,10 @@ import './LeaverLayout.css'
  */
 export function LeaverLayout() {
   const { session, logout } = useAuth()
+  const { leavers } = useMockData()
   const navigate = useNavigate()
+
+  const me = leavers.find((l) => l.username === session?.username)
 
   function handleLogout() {
     logout()
@@ -22,6 +27,7 @@ export function LeaverLayout() {
         <span className="leaver-brand">퇴사 처리 트래커 · 내 진행 상황</span>
         <div className="leaver-topbar-user">
           <span>{session?.displayName}</span>
+          {me && <span className="leaver-topbar-dday">D-{daysUntil(me.lastWorkingDay)}</span>}
           <button type="button" className="leaver-logout" onClick={handleLogout}>
             로그아웃
           </button>

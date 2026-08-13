@@ -24,6 +24,10 @@
   font-size: var(--text-size-sm);
 }
 
+.leaver-topbar-dday {
+  font-weight: var(--text-weight-bold);
+}
+
 .leaver-logout {
   padding: var(--space-xs) var(--space-md);
   border: var(--border-width-default) solid rgba(255, 255, 255, 0.6);
