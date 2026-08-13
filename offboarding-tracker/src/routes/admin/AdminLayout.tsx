@@ -39,6 +39,9 @@ export function AdminLayout() {
           <NavLink to="/admin" end className={({ isActive }) => (isActive ? 'active' : undefined)}>
             목록
           </NavLink>
+          <NavLink to="/admin/dashboard" className={({ isActive }) => (isActive ? 'active' : undefined)}>
+            현황
+          </NavLink>
         </nav>
         <main className="admin-content">
           <Outlet />
