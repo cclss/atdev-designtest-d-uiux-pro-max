@@ -7,6 +7,7 @@ import { AdminLayout } from './routes/admin/AdminLayout'
 import { LeaversListPage } from './routes/admin/LeaversListPage'
 import { LeaverDetailPage } from './routes/admin/LeaverDetailPage'
 import { DashboardPage } from './routes/admin/DashboardPage'
+import { NewLeaverPage } from './routes/admin/NewLeaverPage'
 import { LeaverLayout } from './routes/leaver/LeaverLayout'
 import { LeaverHomePage } from './routes/leaver/LeaverHomePage'
 
@@ -25,6 +26,7 @@ function App() {
       <Route element={<ProtectedRoute allow={['hr', 'manager']} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<LeaversListPage />} />
+          <Route path="new" element={<NewLeaverPage />} />
           <Route path="leavers/:id" element={<LeaverDetailPage />} />
           <Route path="dashboard" element={<DashboardPage />} />
         </Route>

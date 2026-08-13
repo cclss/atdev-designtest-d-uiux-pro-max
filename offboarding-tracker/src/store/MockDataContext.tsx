@@ -1,5 +1,14 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react'
-import type { ChecklistItem, Department, HandoverEntry, Leaver, LeaverStatus } from '../types/domain'
+import {
+  CHECKLIST_CATEGORIES,
+  CHECKLIST_CATEGORY_LABELS,
+  type ChecklistCategory,
+  type ChecklistItem,
+  type Department,
+  type HandoverEntry,
+  type Leaver,
+  type LeaverStatus,
+} from '../types/domain'
 import { CHECKLIST_ITEMS, DEPARTMENTS, HANDOVER_ENTRIES, LEAVERS, MOCK_TODAY } from '../mock/seed'
 import { MockDataContext, type MockDataContextValue } from './mock-data-context'
 
@@ -13,6 +22,31 @@ function computeStatus(completed: number, total: number, hasOverdue: boolean): L
   if (total > 0 && completed === total) return 'completed'
   if (hasOverdue) return 'delayed'
   return 'in_progress'
+}
+
+// Default assignee per category, mirroring mock/seed.ts's seed-time defaults
+// (kept local rather than importing from seed.ts: seed.ts is fixture data for
+// the initial dataset, not a shared runtime dependency for newly-registered
+// leavers).
+const DEFAULT_ASSIGNEE: Record<ChecklistCategory, string> = {
+  account: 'IT팀',
+  equipment: 'IT팀',
+  access_card: '총무팀',
+  corporate_card: '재무팀',
+  document: '인사팀',
+}
+
+/** Seeds the 5 required checklist categories for a freshly-registered leaver. */
+function seedChecklistForNewLeaver(leaver: Leaver): ChecklistItem[] {
+  return CHECKLIST_CATEGORIES.map((category) => ({
+    id: `${leaver.id}-item-${category}`,
+    leaverId: leaver.id,
+    category,
+    title: `${CHECKLIST_CATEGORY_LABELS[category]} 회수`,
+    assignee: DEFAULT_ASSIGNEE[category],
+    dueDate: leaver.lastWorkingDay,
+    done: false,
+  }))
 }
 
 export function MockDataProvider({ children }: { children: ReactNode }) {
@@ -49,10 +83,13 @@ export function MockDataProvider({ children }: { children: ReactNode }) {
     (input: Omit<Leaver, 'id' | 'managerApproved' | 'managerApprovedAt'>): Leaver => {
       const leaver: Leaver = {
         ...input,
-        id: nextId('leaver'),
+        // 'leaver-new' (not 'leaver') so generated ids can never collide with
+        // the seeded 'leaver-1'/'leaver-2'/'leaver-3' ids from mock/seed.ts.
+        id: nextId('leaver-new'),
         managerApproved: false,
       }
       setLeavers((prev) => [...prev, leaver])
+      setChecklistItems((prev) => [...prev, ...seedChecklistForNewLeaver(leaver)])
       return leaver
     },
     [],

@@ -124,4 +124,26 @@ describe('LeaversListPage', () => {
     await user.click(screen.getByRole('row', { name: '김민준 상세 보기' }))
     expect(await screen.findByText('상세: leaver-1')).toBeInTheDocument()
   })
+
+  it('navigates to the new-leaver registration route when the button is clicked', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/admin']}>
+        <AuthProvider>
+          <MockDataProvider>
+            <LoginAs username="admin">
+              <Routes>
+                <Route path="/admin" element={<LeaversListPage />} />
+                <Route path="/admin/new" element={<p>새 퇴사자 등록 화면</p>} />
+              </Routes>
+            </LoginAs>
+          </MockDataProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+    await screen.findByRole('heading', { name: '퇴사 예정자 목록' })
+
+    await user.click(screen.getByRole('button', { name: '새 퇴사자 등록' }))
+    expect(await screen.findByText('새 퇴사자 등록 화면')).toBeInTheDocument()
+  })
 })

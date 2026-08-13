@@ -80,6 +80,13 @@ export function LeaversListPage() {
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          className="leavers-list-new-button"
+          onClick={() => navigate('/admin/new')}
+        >
+          새 퇴사자 등록
+        </button>
       </div>
 
       {filteredLeavers.length === 0 ? (

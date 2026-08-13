@@ -35,6 +35,22 @@
   background: var(--color-bg-surface);
 }
 
+.leavers-list-new-button {
+  margin-left: auto;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-admin);
+  color: var(--color-text-inverse);
+  font-weight: var(--text-weight-medium);
+  font-size: var(--text-size-sm);
+  cursor: pointer;
+}
+
+.leavers-list-new-button:hover {
+  opacity: 0.92;
+}
+
 .leavers-list-empty {
   padding: var(--space-lg);
   text-align: center;
