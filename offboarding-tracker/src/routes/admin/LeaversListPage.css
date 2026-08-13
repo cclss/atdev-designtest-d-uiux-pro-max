@@ -1,0 +1,96 @@
+.leavers-list-title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-size-xl);
+  font-weight: var(--text-weight-bold);
+}
+
+.leavers-list-desc {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-text-secondary);
+  font-size: var(--text-size-sm);
+}
+
+.leavers-list-controls {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.leavers-list-search {
+  flex: 1;
+  max-width: 320px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-size: var(--text-size-sm);
+  color: var(--color-text-primary);
+}
+
+.leavers-list-status-filter {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  font-size: var(--text-size-sm);
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+}
+
+.leavers-list-empty {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--text-size-sm);
+  background: var(--color-bg-surface);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.leavers-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-bg-surface);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  font-size: var(--text-size-sm);
+}
+
+.leavers-list-table th,
+.leavers-list-table td {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.leavers-list-table thead th {
+  color: var(--color-text-secondary);
+  font-weight: var(--text-weight-medium);
+  background: var(--color-bg-muted);
+}
+
+.leavers-list-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.leavers-list-status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--text-size-xs);
+  font-weight: var(--text-weight-medium);
+  color: var(--color-text-inverse);
+}
+
+.leavers-list-status-in_progress {
+  background: var(--color-state-info);
+}
+
+.leavers-list-status-delayed {
+  background: var(--color-state-danger);
+}
+
+.leavers-list-status-completed {
+  background: var(--color-state-success);
+}

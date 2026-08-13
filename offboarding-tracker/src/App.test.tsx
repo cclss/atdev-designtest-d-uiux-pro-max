@@ -31,16 +31,16 @@ describe('login → role entry → logout → re-login', () => {
     const user = userEvent.setup()
     renderApp()
     await login(user, 'admin', '1234')
-    await waitFor(() => expect(screen.getByRole('heading', { name: '대시보드' })).toBeInTheDocument())
-    expect(screen.getByText('전체 퇴사 예정자 현황')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('heading', { name: '퇴사 예정자 목록' })).toBeInTheDocument())
+    expect(screen.getByText('전체 퇴사 예정자 목록')).toBeInTheDocument()
   })
 
   it('manager/1234 lands on the admin entry point, scoped to their department', async () => {
     const user = userEvent.setup()
     renderApp()
     await login(user, 'manager', '1234')
-    await waitFor(() => expect(screen.getByRole('heading', { name: '대시보드' })).toBeInTheDocument())
-    expect(screen.getByText('개발팀 소속 퇴사 예정자 현황')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('heading', { name: '퇴사 예정자 목록' })).toBeInTheDocument())
+    expect(screen.getByText('개발팀 소속 퇴사 예정자 목록')).toBeInTheDocument()
   })
 
   it('user/1234 lands on the leaver entry point', async () => {
@@ -63,7 +63,7 @@ describe('login → role entry → logout → re-login', () => {
     renderApp()
 
     await login(user, 'admin', '1234')
-    await waitFor(() => expect(screen.getByRole('heading', { name: '대시보드' })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('heading', { name: '퇴사 예정자 목록' })).toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: '로그아웃' }))
     await waitFor(() => expect(screen.getByLabelText('아이디')).toBeInTheDocument())
@@ -71,6 +71,6 @@ describe('login → role entry → logout → re-login', () => {
     // Re-login as a different account (different role/side) and confirm the correct side renders.
     await login(user, 'user', '1234')
     await waitFor(() => expect(screen.getByText(/안녕하세요, /)).toBeInTheDocument())
-    expect(screen.queryByRole('heading', { name: '대시보드' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '퇴사 예정자 목록' })).not.toBeInTheDocument()
   })
 })

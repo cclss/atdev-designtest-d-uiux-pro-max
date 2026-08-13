@@ -37,7 +37,7 @@ export function AdminLayout() {
       <div className="admin-body">
         <nav className="admin-sidenav">
           <NavLink to="/admin" end className={({ isActive }) => (isActive ? 'active' : undefined)}>
-            대시보드
+            목록
           </NavLink>
         </nav>
         <main className="admin-content">

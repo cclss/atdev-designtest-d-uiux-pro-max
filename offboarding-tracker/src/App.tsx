@@ -4,7 +4,7 @@ import { entryPathForRole } from './auth/users'
 import { LoginPage } from './routes/LoginPage'
 import { ProtectedRoute } from './routes/ProtectedRoute'
 import { AdminLayout } from './routes/admin/AdminLayout'
-import { AdminHomePage } from './routes/admin/AdminHomePage'
+import { LeaversListPage } from './routes/admin/LeaversListPage'
 import { LeaverLayout } from './routes/leaver/LeaverLayout'
 import { LeaverHomePage } from './routes/leaver/LeaverHomePage'
 
@@ -22,7 +22,7 @@ function App() {
       {/* Admin-side tree: hr + manager. Independent from the leaver-side tree below. */}
       <Route element={<ProtectedRoute allow={['hr', 'manager']} />}>
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminHomePage />} />
+          <Route index element={<LeaversListPage />} />
         </Route>
       </Route>
 
