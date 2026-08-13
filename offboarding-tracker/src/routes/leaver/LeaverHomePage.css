@@ -25,3 +25,47 @@
   color: var(--color-accent-leaver);
   font-size: var(--text-size-lg);
 }
+
+.leaver-home-summary {
+  list-style: none;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  max-width: 320px;
+}
+
+.leaver-home-summary-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+  font-size: var(--text-size-sm);
+}
+
+.leaver-home-summary-item:last-child {
+  border-bottom: none;
+}
+
+.leaver-home-summary-label {
+  color: var(--color-text-primary);
+}
+
+.leaver-home-summary-count {
+  color: var(--color-text-secondary);
+}
+
+.leaver-home-checklist-link {
+  display: inline-block;
+  margin-top: var(--space-lg);
+  color: var(--color-accent-leaver);
+  font-size: var(--text-size-sm);
+  font-weight: var(--text-weight-medium);
+  text-decoration: none;
+}
+
+.leaver-home-checklist-link:hover {
+  text-decoration: underline;
+}

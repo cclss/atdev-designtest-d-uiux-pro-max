@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
 import { useMockData } from '../../store/useMockData'
 import { daysUntil } from '../../utils/date'
@@ -6,8 +6,10 @@ import './LeaverLayout.css'
 
 /**
  * Leaver-side shell. Structurally independent from AdminLayout (no shared
- * layout component, no sidenav) — a separate route tree per design decision
- * recorded in components/leaver-layout.
+ * layout component) — a separate route tree per design decision recorded in
+ * components/leaver-layout. Now that the leaver side has more than one page,
+ * it gets a lightweight horizontal tab nav (not AdminLayout's Sidenav — kept
+ * deliberately distinct, per components/leaver-layout/tabnav-extension).
  */
 export function LeaverLayout() {
   const { session, logout } = useAuth()
@@ -33,6 +35,14 @@ export function LeaverLayout() {
           </button>
         </div>
       </header>
+      <nav className="leaver-tabnav">
+        <NavLink to="/leaver" end className={({ isActive }) => (isActive ? 'active' : undefined)}>
+          내 진행 상황
+        </NavLink>
+        <NavLink to="/leaver/items" className={({ isActive }) => (isActive ? 'active' : undefined)}>
+          내 회수 항목
+        </NavLink>
+      </nav>
       <main className="leaver-content">
         <Outlet />
       </main>

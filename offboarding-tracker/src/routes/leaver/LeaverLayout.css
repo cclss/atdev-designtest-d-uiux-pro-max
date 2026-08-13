@@ -41,6 +41,28 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+.leaver-tabnav {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-default) solid var(--color-border-default);
+}
+
+.leaver-tabnav a {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-size-sm);
+}
+
+.leaver-tabnav a.active {
+  background: var(--color-bg-muted);
+  color: var(--color-accent-leaver);
+  font-weight: var(--text-weight-medium);
+}
+
 .leaver-content {
   flex: 1;
   padding: var(--space-xl);

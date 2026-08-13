@@ -10,6 +10,7 @@ import { DashboardPage } from './routes/admin/DashboardPage'
 import { NewLeaverPage } from './routes/admin/NewLeaverPage'
 import { LeaverLayout } from './routes/leaver/LeaverLayout'
 import { LeaverHomePage } from './routes/leaver/LeaverHomePage'
+import { LeaverChecklistPage } from './routes/leaver/LeaverChecklistPage'
 
 function RootRedirect() {
   const { session } = useAuth()
@@ -36,6 +37,7 @@ function App() {
       <Route element={<ProtectedRoute allow={['leaver']} />}>
         <Route path="/leaver" element={<LeaverLayout />}>
           <Route index element={<LeaverHomePage />} />
+          <Route path="items" element={<LeaverChecklistPage />} />
         </Route>
       </Route>
 
