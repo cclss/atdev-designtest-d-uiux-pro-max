@@ -73,6 +73,18 @@
   border-bottom: none;
 }
 
+.leavers-list-row {
+  cursor: pointer;
+}
+
+.leavers-list-row:hover {
+  background: var(--color-bg-muted);
+}
+
+.leavers-list-row:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-accent-admin);
+}
+
 .leavers-list-status {
   display: inline-flex;
   align-items: center;

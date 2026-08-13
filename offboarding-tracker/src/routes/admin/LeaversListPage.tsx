@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth/useAuth'
 import { useMockData } from '../../store/useMockData'
 import type { LeaverStatus } from '../../types/domain'
@@ -28,6 +29,7 @@ const STATUS_FILTER_OPTIONS: { value: StatusFilter; label: string }[] = [
 export function LeaversListPage() {
   const { session } = useAuth()
   const { leavers, getDepartmentName, getProgress } = useMockData()
+  const navigate = useNavigate()
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
 
@@ -96,8 +98,21 @@ export function LeaversListPage() {
           <tbody>
             {filteredLeavers.map((leaver) => {
               const progress = getProgress(leaver.id)
+              const goToDetail = () => navigate(`/admin/leavers/${leaver.id}`)
               return (
-                <tr key={leaver.id}>
+                <tr
+                  key={leaver.id}
+                  className="leavers-list-row"
+                  tabIndex={0}
+                  aria-label={`${leaver.name} 상세 보기`}
+                  onClick={goToDetail}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      goToDetail()
+                    }
+                  }}
+                >
                   <td>{leaver.name}</td>
                   <td>{getDepartmentName(leaver.departmentId)}</td>
                   <td>{leaver.lastWorkingDay}</td>

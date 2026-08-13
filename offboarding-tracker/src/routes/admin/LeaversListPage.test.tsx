@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { LeaversListPage } from './LeaversListPage'
 import { AuthProvider } from '../../auth/AuthContext'
 import { useAuth } from '../../auth/useAuth'
@@ -99,5 +99,27 @@ describe('LeaversListPage', () => {
 
     await user.type(screen.getByLabelText('이름 또는 소속 검색'), '존재하지않음')
     expect(screen.getByText('조건에 맞는 퇴사 예정자가 없습니다.')).toBeInTheDocument()
+  })
+
+  it('navigates to the leaver detail route when a row is clicked', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/admin']}>
+        <AuthProvider>
+          <MockDataProvider>
+            <LoginAs username="admin">
+              <Routes>
+                <Route path="/admin" element={<LeaversListPage />} />
+                <Route path="/admin/leavers/:id" element={<p>상세: leaver-1</p>} />
+              </Routes>
+            </LoginAs>
+          </MockDataProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+    await screen.findByRole('heading', { name: '퇴사 예정자 목록' })
+
+    await user.click(screen.getByRole('row', { name: '김민준 상세 보기' }))
+    expect(await screen.findByText('상세: leaver-1')).toBeInTheDocument()
   })
 })
