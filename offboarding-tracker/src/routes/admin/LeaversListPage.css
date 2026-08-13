@@ -106,3 +106,21 @@
 .leavers-list-status-completed {
   background: var(--color-state-success);
 }
+
+.leavers-list-approval {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--text-size-xs);
+  font-weight: var(--text-weight-medium);
+  color: var(--color-text-inverse);
+}
+
+.leavers-list-approval-pending {
+  background: var(--color-state-warning);
+}
+
+.leavers-list-approval-approved {
+  background: var(--color-state-success);
+}

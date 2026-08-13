@@ -48,9 +48,11 @@ describe('LeaversListPage', () => {
     expect(within(kimRow!).getByText('2026-08-31')).toBeInTheDocument()
     expect(within(kimRow!).getByText('0%')).toBeInTheDocument()
     expect(within(kimRow!).getByText('진행중')).toBeInTheDocument()
+    expect(within(kimRow!).getByText('승인 대기')).toBeInTheDocument()
 
     const leeRow = rows.find((row) => within(row).queryByText('이서연'))
     expect(within(leeRow!).getByText('60%')).toBeInTheDocument()
+    expect(within(leeRow!).getByText('승인 완료')).toBeInTheDocument()
   })
 
   it('scopes the list to the manager department', async () => {

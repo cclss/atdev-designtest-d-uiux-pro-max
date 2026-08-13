@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { useAuth } from '../../auth/useAuth'
 import { useMockData } from '../../store/useMockData'
 import { CHECKLIST_CATEGORIES, CHECKLIST_CATEGORY_LABELS, type LeaverStatus } from '../../types/domain'
 import './LeaverDetailPage.css'
@@ -14,10 +15,17 @@ const STATUS_LABEL: Record<LeaverStatus, string> = {
  * per-item assignee/due date, and a completion checkbox that calls
  * `toggleChecklistItem` directly — the shared MockDataContext state means
  * the list page's progress/status columns reflect the toggle immediately.
+ *
+ * Also carries the manager-approval action: only the 'manager' role can
+ * click the approve button (`approveByManager`); 'hr' sees the same badge
+ * read-only. The approval state lives on `Leaver` in MockDataContext, so
+ * `LeaversListPage` reflects it in the same session without extra wiring.
  */
 export function LeaverDetailPage() {
   const { id } = useParams<{ id: string }>()
-  const { leavers, checklistItems, toggleChecklistItem, getProgress, getDepartmentName } = useMockData()
+  const { session } = useAuth()
+  const { leavers, checklistItems, toggleChecklistItem, approveByManager, getProgress, getDepartmentName } =
+    useMockData()
 
   const leaver = leavers.find((l) => l.id === id)
 
@@ -60,6 +68,28 @@ export function LeaverDetailPage() {
           <span className="leaver-detail-progress-text">
             진행률 {progress.percent}% ({progress.completedItems}/{progress.totalItems})
           </span>
+        </div>
+
+        <div className="leaver-detail-approval">
+          <span
+            className={`leaver-detail-approval-badge leaver-detail-approval-badge-${
+              leaver.managerApproved ? 'approved' : 'pending'
+            }`}
+          >
+            {leaver.managerApproved ? '부서장 승인 완료' : '부서장 승인 대기'}
+          </span>
+          {leaver.managerApproved && leaver.managerApprovedAt ? (
+            <span className="leaver-detail-approval-date">승인일: {leaver.managerApprovedAt}</span>
+          ) : null}
+          {session?.role === 'manager' && !leaver.managerApproved ? (
+            <button
+              type="button"
+              className="leaver-detail-approve-button"
+              onClick={() => approveByManager(leaver.id)}
+            >
+              부서장 승인
+            </button>
+          ) : null}
         </div>
       </div>
 

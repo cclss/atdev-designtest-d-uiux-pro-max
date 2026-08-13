@@ -20,12 +20,12 @@ function LoginAs({ username, children }: { username: string; children: ReactNode
   return <>{children}</>
 }
 
-function renderDetail(leaverId: string) {
+function renderDetail(leaverId: string, username = 'admin') {
   return render(
     <MemoryRouter initialEntries={[`/admin/leavers/${leaverId}`]}>
       <AuthProvider>
         <MockDataProvider>
-          <LoginAs username="admin">
+          <LoginAs username={username}>
             <Routes>
               <Route path="/admin/leavers/:id" element={<LeaverDetailPage />} />
             </Routes>
@@ -64,6 +64,52 @@ describe('LeaverDetailPage', () => {
   it('shows a not-found message for an unknown id', async () => {
     renderDetail('does-not-exist')
     expect(await screen.findByText('해당 퇴사 예정자를 찾을 수 없습니다.')).toBeInTheDocument()
+  })
+
+  it('hr can view the approval badge but has no approve button', async () => {
+    // leaver-1 (김민준) is seeded with managerApproved: false.
+    renderDetail('leaver-1', 'admin')
+    expect(await screen.findByText('부서장 승인 대기')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '부서장 승인' })).not.toBeInTheDocument()
+  })
+
+  it('shows the already-approved badge with approval date and no button', async () => {
+    // leaver-2 (이서연) is seeded with managerApproved: true / managerApprovedAt: 2026-08-05.
+    renderDetail('leaver-2', 'admin')
+    expect(await screen.findByText('부서장 승인 완료')).toBeInTheDocument()
+    expect(screen.getByText('승인일: 2026-08-05')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '부서장 승인' })).not.toBeInTheDocument()
+  })
+
+  it('manager can click the approve button, updating this page and the leavers list in the same session', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/admin/leavers/leaver-1']}>
+        <AuthProvider>
+          <MockDataProvider>
+            <LoginAs username="manager">
+              <>
+                <LeaversListPage />
+                <Routes>
+                  <Route path="/admin/leavers/:id" element={<LeaverDetailPage />} />
+                </Routes>
+              </>
+            </LoginAs>
+          </MockDataProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+
+    await screen.findByRole('heading', { name: '김민준' })
+    const kimRow = screen.getAllByRole('row').find((row) => within(row).queryByText('김민준'))!
+    expect(within(kimRow).getByText('승인 대기')).toBeInTheDocument()
+    expect(screen.getByText('부서장 승인 대기')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: '부서장 승인' }))
+
+    expect(screen.getByText('부서장 승인 완료')).toBeInTheDocument()
+    expect(within(kimRow).getByText('승인 완료')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '부서장 승인' })).not.toBeInTheDocument()
   })
 
   it('toggling a checklist item updates this page and the leavers list in the same session', async () => {

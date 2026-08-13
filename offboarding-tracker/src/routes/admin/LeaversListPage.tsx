@@ -93,6 +93,7 @@ export function LeaversListPage() {
               <th scope="col">마지막 근무일</th>
               <th scope="col">진행률</th>
               <th scope="col">상태</th>
+              <th scope="col">부서장 승인</th>
             </tr>
           </thead>
           <tbody>
@@ -120,6 +121,15 @@ export function LeaversListPage() {
                   <td>
                     <span className={`leavers-list-status leavers-list-status-${progress.status}`}>
                       {STATUS_LABEL[progress.status]}
+                    </span>
+                  </td>
+                  <td>
+                    <span
+                      className={`leavers-list-approval leavers-list-approval-${
+                        leaver.managerApproved ? 'approved' : 'pending'
+                      }`}
+                    >
+                      {leaver.managerApproved ? '승인 완료' : '승인 대기'}
                     </span>
                   </td>
                 </tr>
