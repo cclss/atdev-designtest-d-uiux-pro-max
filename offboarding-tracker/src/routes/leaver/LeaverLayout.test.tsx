@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { LeaverLayout } from './LeaverLayout'
 import { LeaverHomePage } from './LeaverHomePage'
 import { LeaverChecklistPage } from './LeaverChecklistPage'
+import { LeaverHandoverPage } from './LeaverHandoverPage'
 import { AuthProvider } from '../../auth/AuthContext'
 import { useAuth } from '../../auth/useAuth'
 import { MockDataProvider } from '../../store/MockDataContext'
@@ -33,6 +34,7 @@ describe('LeaverLayout navigation', () => {
                 <Route path="/leaver" element={<LeaverLayout />}>
                   <Route index element={<LeaverHomePage />} />
                   <Route path="items" element={<LeaverChecklistPage />} />
+                  <Route path="handover" element={<LeaverHandoverPage />} />
                 </Route>
               </Routes>
             </LoginAs>
@@ -45,6 +47,35 @@ describe('LeaverLayout navigation', () => {
 
     await user.click(screen.getByRole('link', { name: '내 회수 항목' }))
     expect(await screen.findByRole('heading', { name: '내 회수 항목' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('link', { name: '내 진행 상황' }))
+    expect(await screen.findByText(/안녕하세요, /)).toBeInTheDocument()
+  })
+
+  it('has a "인수인계 등록" link that routes to the handover page, and back via "내 진행 상황"', async () => {
+    const user = userEvent.setup()
+    render(
+      <MemoryRouter initialEntries={['/leaver']}>
+        <AuthProvider>
+          <MockDataProvider>
+            <LoginAs username="user">
+              <Routes>
+                <Route path="/leaver" element={<LeaverLayout />}>
+                  <Route index element={<LeaverHomePage />} />
+                  <Route path="items" element={<LeaverChecklistPage />} />
+                  <Route path="handover" element={<LeaverHandoverPage />} />
+                </Route>
+              </Routes>
+            </LoginAs>
+          </MockDataProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+
+    await screen.findByText(/안녕하세요, /)
+
+    await user.click(screen.getByRole('link', { name: '인수인계 등록' }))
+    expect(await screen.findByRole('heading', { name: '인수인계 등록' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('link', { name: '내 진행 상황' }))
     expect(await screen.findByText(/안녕하세요, /)).toBeInTheDocument()

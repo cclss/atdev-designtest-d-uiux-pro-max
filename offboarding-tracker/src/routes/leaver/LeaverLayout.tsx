@@ -42,6 +42,9 @@ export function LeaverLayout() {
         <NavLink to="/leaver/items" className={({ isActive }) => (isActive ? 'active' : undefined)}>
           내 회수 항목
         </NavLink>
+        <NavLink to="/leaver/handover" className={({ isActive }) => (isActive ? 'active' : undefined)}>
+          인수인계 등록
+        </NavLink>
       </nav>
       <main className="leaver-content">
         <Outlet />

@@ -11,6 +11,7 @@ import { NewLeaverPage } from './routes/admin/NewLeaverPage'
 import { LeaverLayout } from './routes/leaver/LeaverLayout'
 import { LeaverHomePage } from './routes/leaver/LeaverHomePage'
 import { LeaverChecklistPage } from './routes/leaver/LeaverChecklistPage'
+import { LeaverHandoverPage } from './routes/leaver/LeaverHandoverPage'
 
 function RootRedirect() {
   const { session } = useAuth()
@@ -38,6 +39,7 @@ function App() {
         <Route path="/leaver" element={<LeaverLayout />}>
           <Route index element={<LeaverHomePage />} />
           <Route path="items" element={<LeaverChecklistPage />} />
+          <Route path="handover" element={<LeaverHandoverPage />} />
         </Route>
       </Route>
 
