@@ -54,3 +54,33 @@ ui-ux-pro-max-website/*
 
 cli/playwright-report/
 cli/test-results/
+
+# Charlie baseline (auto-added)
+.pnp.*
+.yarn/cache/
+*.pyc
+*.egg-info/
+.gradle/
+_build/
+deps/
+cover/
+doc/
+.fetch
+erl_crash.dump
+*.ez
+*.beam
+.elixir_ls/
+priv/static/assets/
+target/
+/dist/
+.svelte-kit/
+.remix/
+storybook-static/
+.xcuserdata/
+*.tmp
+.eslintcache
+.tsbuildinfo
+coverage/
+.nyc_output/
+htmlcov/
+.terraform/
